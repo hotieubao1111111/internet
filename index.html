@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<title>Networking Quiz – Ôn tập trắc nghiệm</title>
+<meta name="claude:search" content="Trang trắc nghiệm ôn tập Mạng máy tính gồm 3 bộ đề, 60 câu về TCP/IP, OSI, IPv6, HTTP, DNS. Làm bài, chấm điểm trên thang 10 và xem lại câu sai. Nền động vệ tinh, có chế độ sáng/tối.">
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--panel2:#f5f8fd;--text:#14213d;--muted:#64748b;--line:#dbe4f0;--blue:#2563eb;--blue-soft:#e6efff;--green:#0d9f6e;--green-soft:#e1f6ee;--red:#e0475b;--red-soft:#fde9ec;--shadow:0 1px 2px rgba(20,33,61,.05),0 8px 24px -12px rgba(20,33,61,.12);--dot:#cfdaea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--panel:#121c2e;--panel2:#18243a;--text:#e9f0ff;--muted:#93a4bf;--line:#26364f;--blue:#6aa6ff;--blue-soft:#17315a;--green:#3ccf96;--green-soft:#123a31;--red:#ff7a88;--red-soft:#3d2230;--shadow:0 8px 24px -12px rgba(0,0,0,.6);--dot:#1d2b43}}
+:root[data-theme=dark]{--bg:#0b1220;--panel:#121c2e;--panel2:#18243a;--text:#e9f0ff;--muted:#93a4bf;--line:#26364f;--blue:#6aa6ff;--blue-soft:#17315a;--green:#3ccf96;--green-soft:#123a31;--red:#ff7a88;--red-soft:#3d2230;--shadow:0 8px 24px -12px rgba(0,0,0,.6);--dot:#1d2b43}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color:var(--text);background:var(--bg) radial-gradient(var(--dot) 1.2px,transparent 1.2px) 0 0/22px 22px;font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:auto;padding:32px 18px 64px}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:26px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:.85rem;font-weight:600}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
+.hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:10px 0 6px;font-weight:800;letter-spacing:-.025em}
+.hero p{color:var(--muted);margin:0;max-width:46ch}
+.hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.pill{background:var(--blue-soft);color:var(--blue);padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.theme{width:40px;height:40px;padding:0;border-radius:50%;background:var(--panel);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);font-size:1.05rem}
+.toolbar,.stats,.question,.result{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.toolbar{padding:16px;display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:14px}
+.field{flex:1;min-width:220px}.field label{display:block;color:var(--muted);font-size:.85rem;font-weight:500;margin:0 0 6px}
+select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:.95rem}
+select:focus-visible,button:focus-visible,.option:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+button{border:0;border-radius:10px;padding:11px 18px;font:600 .93rem "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .15s}
+button:hover{transform:translateY(-1px)}button:active{transform:none}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.primary{background:var(--blue);color:#fff}.primary:hover{filter:brightness(1.08)}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.secondary:hover{border-color:var(--blue)}
+.success{background:var(--green);color:#fff}
+.danger{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:6px 0;margin-bottom:14px}
+.stat{text-align:center;padding:10px 6px}.stat+.stat{border-left:1px solid var(--line)}
+.stat strong{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.02em}.stat span{font-size:.82rem;color:var(--muted)}
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -18px 14px;padding:10px 18px 4px;border-bottom:1px solid transparent}
+.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin:0 2px 7px}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:99px;transition:width .3s ease}
+.question{padding:22px;margin:14px 0}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.85rem;margin-bottom:12px}
+.qtop span:first-child{font-weight:700;color:var(--blue);background:var(--blue-soft);padding:3px 11px;border-radius:99px}
+.qtext{font-weight:600;font-size:1.08rem;line-height:1.5;margin-bottom:16px}
+.options{display:grid;gap:10px}
+.option{position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.option:hover{border-color:var(--blue)}
+.option input{position:absolute;opacity:0;pointer-events:none}
+.letter{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--panel);border:1px solid var(--line);font-weight:700;font-size:.85rem;color:var(--muted)}
+.option.selected{border-color:var(--blue);background:var(--blue-soft)}
+.option.selected .letter{background:var(--blue);border-color:var(--blue);color:#fff}
+.option.correct{border-color:var(--green);background:var(--green-soft)}
+.option.correct .letter{background:var(--green);border-color:var(--green);color:#fff}
+.option.wrong{border-color:var(--red);background:var(--red-soft)}
+.option.wrong .letter{background:var(--red);border-color:var(--red);color:#fff}
+.feedback{margin-top:14px;font-size:.92rem;color:var(--muted);padding:10px 14px;border-radius:10px;background:var(--panel2)}
+.feedback.good{color:var(--green);background:var(--green-soft)}.feedback.bad{color:var(--red);background:var(--red-soft)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:20px 0}
+.actions .left,.actions .right{display:flex;gap:9px;flex-wrap:wrap}
+.result{padding:26px;margin:18px 0;border-top:4px solid var(--blue)}
+.result h2{margin:0 0 10px;font-size:1.3rem}
+.scoreline{font-size:1.15rem;margin:8px 0}.scoreline strong{font-size:2.4rem;font-weight:800;color:var(--green);letter-spacing:-.02em}
+.review-title{margin:28px 0 10px}
+.wrong-card{border:1px solid var(--red);border-left-width:5px;background:var(--red-soft);border-radius:12px;padding:15px 16px;margin:12px 0}
+.wrong-card .qtext{margin:0 0 10px}.answerline{font-size:.92rem;margin:5px 0}
+.correct-text{color:var(--green);font-weight:600}.wrong-text{color:var(--red);font-weight:600}
+.hidden{display:none!important}.empty{color:var(--muted);padding:20px;text-align:center}
+.footer{color:var(--muted);text-align:center;font-size:.82rem;margin-top:36px}
+@media(max-width:620px){.hero{flex-direction:column}.hero-side{flex-direction:row-reverse;align-items:center}.stat strong{font-size:1.25rem}.question{padding:16px}.toolbar{align-items:stretch}.toolbar button{width:100%}.actions{display:grid}.actions .left,.actions .right{display:grid;grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wrap{position:relative}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+<header class="hero">
+ <div><div class="eyebrow">Ôn tập Mạng máy tính</div><h1>Networking Quiz</h1><p>Ôn tập 3 bộ đề – làm bài, chấm điểm và xem lại câu sai.</p></div>
+ <div class="hero-side"><button class="theme" id="themeBtn" aria-label="Đổi giao diện sáng/tối">◐</button><div class="pill">60 câu hỏi · 3 bộ đề</div></div>
+</header>
+<section class="toolbar">
+ <div class="field"><label for="examSelect">Chọn bộ đề</label><select id="examSelect">
+  <option value="0">Bộ đề 1 – TCP/IP, OSI, IPv6, HTTP (20 câu)</option>
+  <option value="1">Bộ đề 2 – Web, REST API, TCP/UDP (20 câu)</option>
+  <option value="2">Bộ đề 3 – Tổng hợp mạng máy tính (20 câu)</option>
+ </select></div>
+ <button class="secondary" id="resetBtn">Làm lại đề</button>
+</section>
+<section class="stats">
+ <div class="stat"><strong id="answeredStat">0/20</strong><span>Đã trả lời</span></div>
+ <div class="stat"><strong id="correctStat">—</strong><span>Số câu đúng</span></div>
+ <div class="stat"><strong id="scoreStat">—</strong><span>Điểm / 10</span></div>
+</section>
+<div class="sticky"><div class="progress-row"><span>Tiến độ làm bài</span><span id="progressText">0%</span></div>
+<div class="progress"><div class="bar" id="progressBar"></div></div></div>
+<main id="quiz"></main>
+<div class="actions" id="mainActions">
+ <div class="left"><button class="secondary" id="clearBtn">Bỏ chọn đáp án</button></div>
+ <div class="right"><button class="primary" id="submitBtn">Nộp bài & chấm điểm</button></div>
+</div>
+<section id="result" class="result hidden" aria-live="polite"></section>
+<div class="actions hidden" id="reviewActions">
+ <div class="left"><button class="danger" id="retryWrongBtn">Làm lại câu sai</button></div>
+ <div class="right"><button class="secondary" id="backTopBtn">Lên đầu trang</button></div>
+</div>
+<footer class="footer">Mẹo: Chọn đáp án cho tất cả câu hỏi rồi nhấn “Nộp bài & chấm điểm”. Kết quả chỉ lưu trong phiên trình duyệt hiện tại.</footer>
+</div>
+<script>
+const exams = [
+{title:"Bộ đề 1",questions:[
+["How many layers are there in the traditional TCP/IP model?",["Three","Five","Seven","Four"],3],
+["What is the correct sequence of the TCP three-way handshake?",["SYN -> ACK -> FIN","ACK -> SYN -> SYN-ACK","SYN -> SYN-ACK -> ACK","FIN -> ACK -> SYN"],2],
+["Which layer is present in the OSI model but does not exist as a separate layer in the TCP/IP model?",["Session layer","Transport layer","Network layer","Application layer"],0],
+["Which IPv6 address is equivalent to the IPv4 loopback address 127.0.0.1?",["::","0::/10","::1","2000::/3"],2],
+["What is the correct order of the OSI layers from the lowest to the highest?",["Physical, Data Link, Network, Transport, Session, Presentation, Application","Physical, Network, Data Link, Transport, Session, Application, Presentation","Application, Presentation, Session, Transport, Network, Data Link, Physical","Physical, Data Link, Transport, Network, Presentation, Session, Application"],0],
+["How many layers are present in the Internet protocol stack when the Physical and Data Link layers are considered separate layers?",["Ten","Six","Five","Seven"],2],
+["What does HTTP stand for?",["High Transfer Text Protocol","Hyperlink Transmission Protocol","Host Transfer Technology Protocol","Hypertext Transfer Protocol"],3],
+["What is the default port number for HTTPS?",["443","80","22","8080"],0],
+["Which of the following is a valid compressed representation of the IPv6 address B514:82C3:0000:0000:0029:EC7A:0000:EC72?",["B514:82C3::29:EC7A:0:EC72","B514:82C3:29::EC7A:0:EC72","B514:82C3:29:EC7A:EC72","B514:82C3::29:EC7A:EC72"],0],
+["What is the primary purpose of TLS in network communication?",["To automatically assign IP addresses","To provide encryption, data integrity, and authentication for communication","To increase the number of available TCP ports","To translate MAC addresses into domain names"],1],
+["What information does a traditional Layer 2 switch use to forward Ethernet frames?",["Destination MAC address","Destination TCP port","Destination domain name","Destination URL"],0],
+["What is the primary function of DNS?",["To assign IP addresses automatically to computers","To encrypt data transmitted over the Internet","To resolve domain names into IP addresses","To transfer files between computers"],2],
+["What is the purpose of a port number in TCP or UDP communication?",["To identify a communication endpoint associated with an application or service","To identify the physical location of a computer","To replace the destination IP address","To determine the length of an Ethernet cable"],0],
+["What does the HTTP status code 200 OK indicate?",["The request was successful.","The requested resource was not found.","Authentication is required.","An internal server error occurred."],0],
+["Which network device forwards packets between different networks based on destination IP addresses and routing information?",["Router","Hub","Firewall","Bridge"],0],
+["In a conventional IPv4 subnet, what does the first address in the address block represent?",["The first usable host address","The broadcast address","The network address","The default gateway address"],2],
+["What is a web cookie?",["A small piece of data sent by a website and stored in the user's web browser","A piece of data sent from a root DNS server to all other servers","A piece of data sent by a user and stored only on the server","A piece of data exchanged between root DNS servers"],0],
+["What does the IPv4 address 127.0.0.1 represent?",["The default gateway","The local loopback address","A public DNS server","A broadcast address"],1],
+["What is the primary difference between a LAN and a WAN?",["A LAN covers a limited geographical area, while a WAN covers a larger geographical area.","A LAN uses IP addresses, while a WAN uses only MAC addresses.","A LAN is always wireless, while a WAN is always wired.","A LAN supports only TCP, while a WAN supports only UDP."],0],
+["At which layer of the OSI model does the IP protocol primarily operate?",["Data Link layer","Network layer","Transport layer","Application layer"],1]
+]},
+{title:"Bộ đề 2",questions:[
+["What is the primary difference between HTTP and HTTPS?",["HTTP uses TCP, while HTTPS uses only UDP.","HTTPS uses TLS to protect communication between the client and server.","HTTP supports web pages, while HTTPS supports only images.","HTTPS does not require a network connection."],1],
+["What is the primary purpose of a REST API in a web application?",["To replace the TCP/IP protocol stack","To directly manage physical network devices","To allow applications to interact with resources through a standardized interface, commonly using HTTP","To automatically encrypt all data stored in a database"],2],
+["When a user enters a website's domain name into a browser, and no cached DNS information is available, which process is required to determine the server's IP address?",["TCP termination","DNS resolution","HTTP redirection","Data encryption"],1],
+["What is a set of rules that governs data communication called?",["Protocol","Server","RFC","Standard"],0],
+["Which of the following is NOT primarily a congestion control technique?",["Traffic-aware routing","Routing Information Protocol (RIP)","Admission control","Traffic shaping"],1],
+["Which protocol is generally more suitable for real-time voice communication when low latency is more important than reliable retransmission?",["TCP","UDP","ARP","SMTP"],1],
+["What does the IPv4 address 127.0.0.1 represent?",["The default gateway","The local loopback address","A public DNS server","A broadcast address"],1],
+["Which IPv6 address is equivalent to the IPv4 loopback address 127.0.0.1?",["::","0::/10","::1","2000::/3"],2],
+["What is the primary difference between a LAN and a WAN?",["A LAN covers a limited geographical area, while a WAN covers a larger geographical area.","A LAN uses IP addresses, while a WAN uses only MAC addresses.","A LAN is always wireless, while a WAN is always wired.","A LAN supports only TCP, while a WAN supports only UDP."],0],
+["What does the HTTP status code 200 OK indicate?",["The request was successful.","The requested resource was not found.","Authentication is required.","An internal server error occurred."],0],
+["What is the primary function of DHCP?",["To automatically provide IP addresses and other network configuration information to clients","To translate domain names into IP addresses","To encrypt HTTP requests","To establish TCP connections"],0],
+["What does the HTTP status code 404 Not Found indicate?",["The request was successful.","The server requires authentication.","The server has encountered an internal error.","The server could not find the requested resource."],3],
+["What is the main difference between TCP and UDP?",["TCP operates at the Application layer, while UDP operates at the Network layer.","TCP is used only for websites, while UDP is used only for email.","UDP guarantees reliable delivery, while TCP does not.","TCP provides reliable, ordered delivery, while UDP does not guarantee delivery or ordering."],3],
+["What is the correct order of the OSI layers from the lowest to the highest?",["Physical, Data Link, Network, Transport, Session, Presentation, Application","Physical, Network, Data Link, Transport, Session, Application, Presentation","Application, Presentation, Session, Transport, Network, Data Link, Physical","Physical, Data Link, Transport, Network, Presentation, Session, Application"],0],
+["At which layer of the OSI model do TCP and UDP operate?",["Network layer","Session layer","Transport layer","Data Link layer"],2],
+["What is the primary function of DNS?",["To assign IP addresses automatically to computers","To encrypt data transmitted over the Internet","To resolve domain names into IP addresses","To transfer files between computers"],2],
+["What is the primary purpose of an IP address?",["To identify a software application","To identify a website by its domain name","To encrypt network communication","To provide logical addressing for network communication"],3],
+["Which HTTP method is generally used to replace a resource at a specified URI?",["GET","CONNECT","PUT","HEAD"],2],
+["What is an HTTP cookie?",["A network device used to store IP addresses","A small piece of data stored by the browser that can be sent with subsequent matching HTTP requests","A protocol used to establish a TCP connection","A mechanism used to assign MAC addresses"],1],
+["What does the HTTP status code 500 Internal Server Error indicate?",["The request was successfully processed.","The server encountered an unexpected condition that prevented it from fulfilling the request.","The requested resource has permanently moved.","The client is not connected to Wi-Fi."],1]
+]},
+{title:"Bộ đề 3",questions:[
+["How many layers are present in the Internet protocol stack when the Physical and Data Link layers are considered separate layers?",["Ten","Six","Five","Seven"],2],
+["What is the main difference between TCP and UDP?",["TCP operates at the Application layer, while UDP operates at the Network layer.","TCP is used only for websites, while UDP is used only for email.","UDP guarantees reliable delivery, while TCP does not.","TCP provides reliable, ordered delivery, while UDP does not guarantee delivery or ordering."],3],
+["At which layer of the OSI model does the IP protocol primarily operate?",["Data Link layer","Network layer","Transport layer","Application layer"],1],
+["At which layer of the OSI model do TCP and UDP operate?",["Network layer","Session layer","Transport layer","Data Link layer"],2],
+["What is the primary difference between a LAN and a WAN?",["A LAN covers a limited geographical area, while a WAN covers a larger geographical area.","A LAN uses IP addresses, while a WAN uses only MAC addresses.","A LAN is always wireless, while a WAN is always wired.","A LAN supports only TCP, while a WAN supports only UDP."],0],
+["How many layers are there in the OSI reference model?",["Four","Five","Seven","Eight"],2],
+["Which protocol is generally more suitable for real-time voice communication when low latency is more important than reliable retransmission?",["TCP","UDP","ARP","SMTP"],1],
+["How many layers are there in the traditional TCP/IP model?",["Three","Five","Seven","Four"],3],
+["Which IPv6 address is equivalent to the IPv4 loopback address 127.0.0.1?",["::","0::/10","::1","2000::/3"],2],
+["Which transport layer protocol provides unreliable datagram delivery with built-in congestion control?",["Stream Control Transmission Protocol","Structured Stream Transport","User Congestion Control Protocol","Datagram Congestion Control Protocol"],3],
+["Which technology provides persistent, bidirectional communication between a web browser and a server after a connection is established?",["WebSocket","DNS","DHCP","ARP"],0],
+["Which of the following allows clients to automatically update their DNS records when their IP addresses change?",["None of the mentioned","Dynamic DNS","Mail Transfer Agent","Authoritative Name Server"],1],
+["Which network device primarily forwards packets between different IP networks?",["Hub","Layer 2 switch","Router","Repeater"],2],
+["Which HTTP method is generally used to replace a resource at a specified URI?",["GET","CONNECT","PUT","HEAD"],2],
+["What does the HTTP status code 500 Internal Server Error indicate?",["The request was successfully processed.","The server encountered an unexpected condition that prevented it from fulfilling the request.","The requested resource has permanently moved.","The client is not connected to Wi-Fi."],1],
+["Which of the following transmission media generally provides the highest bandwidth and is most suitable for high-speed, long-distance network communication?",["Coaxial cable","Twisted-pair cable","Optical fiber","Standard electrical cable"],2],
+["What does the IPv4 address 127.0.0.1 represent?",["The default gateway","The local loopback address","A public DNS server","A broadcast address"],1],
+["Which of the following is NOT primarily a congestion control technique?",["Traffic-aware routing","Routing Information Protocol (RIP)","Admission control","Traffic shaping"],1],
+["What is a web cookie?",["A small piece of data sent by a website and stored in the user's web browser","A piece of data sent from a root DNS server to all other servers","A piece of data sent by a user and stored only on the server","A piece of data exchanged between root DNS servers"],0],
+["Which HTTP method is commonly used to submit form data or create a new resource in a REST API?",["GET","POST","HEAD","OPTIONS"],1]
+]}
+];
+
+const letters=["A","B","C","D"];
+let examIndex=0, answers=[], submitted=false, wrongOnly=false;
+const $=id=>document.getElementById(id);
+function initExam(index){
+ examIndex=index;answers=Array(exams[index].questions.length).fill(null);submitted=false;wrongOnly=false;
+ $("examSelect").value=String(index);$("result").classList.add("hidden");$("reviewActions").classList.add("hidden");$("mainActions").classList.remove("hidden");
+ render();updateStats();window.scrollTo({top:0,behavior:"smooth"});
+}
+function render(){
+ const qs=exams[examIndex].questions;
+ const indices=wrongOnly?qs.map((q,i)=>i).filter(i=>answers[i]!==null && answers[i]!==qs[i][2]):qs.map((q,i)=>i);
+ $("quiz").innerHTML="";
+ if(wrongOnly && indices.length===0){$("quiz").innerHTML='<div class="empty">Không có câu sai để làm lại. Rất tốt!</div>';return;}
+ indices.forEach(i=>{
+  const q=qs[i],card=document.createElement("section");card.className="question";card.id="q"+i;
+  const chosen=answers[i];
+  let opts=q[1].map((opt,j)=>{
+   let cls="option"+(chosen===j?" selected":"");
+   if(submitted && j===q[2])cls+=" correct";
+   if(submitted && chosen===j && chosen!==q[2])cls+=" wrong";
+   return `<label class="${cls}"><input type="radio" name="q${i}" value="${j}" ${chosen===j?"checked":""} ${submitted?"disabled":""}><span class="letter">${letters[j]}</span><span>${escapeHtml(opt)}</span></label>`;
+  }).join("");
+  let feedback="";
+  if(submitted)feedback=chosen===q[2]?'<div class="feedback good">✓ Chính xác!</div>':`<div class="feedback bad">✗ Đáp án đúng: <b>${letters[q[2]]}. ${escapeHtml(q[1][q[2]])}</b></div>`;
+  card.innerHTML=`<div class="qtop"><span>Câu ${i+1}/20</span><span>${chosen===null?"Chưa trả lời":"Đã chọn "+letters[chosen]}</span></div><div class="qtext">${escapeHtml(q[0])}</div><div class="options">${opts}</div>${feedback}`;
+  card.querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>{answers[i]=Number(input.value);render();updateStats();}));
+  $("quiz").appendChild(card);
+ });
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function updateStats(){
+ const done=answers.filter(x=>x!==null).length;
+ $("answeredStat").textContent=done+"/20";
+ $("progressText").textContent=Math.round(done/20*100)+"%";
+ $("progressBar").style.width=(done/20*100)+"%";
+ if(submitted){const correct=answers.filter((a,i)=>a===exams[examIndex].questions[i][2]).length;$("correctStat").textContent=correct+"/20";$("scoreStat").textContent=(correct/2).toFixed(1)+"/10";}
+ else{$("correctStat").textContent="—";$("scoreStat").textContent="—";}
+}
+function submit(){
+ if(submitted)return;
+ const unanswered=answers.filter(a=>a===null).length;
+ if(unanswered && !window.__ask){window.__ask=1;$("submitBtn").textContent=`Còn ${unanswered} câu chưa làm – bấm lần nữa để nộp`;return;}
+ window.__ask=0;$("submitBtn").textContent="Nộp bài & chấm điểm";
+ submitted=true;wrongOnly=false;render();updateStats();showResult();
+ $("mainActions").classList.add("hidden");$("reviewActions").classList.remove("hidden");
+}
+function showResult(){
+ const qs=exams[examIndex].questions,correct=answers.filter((a,i)=>a===qs[i][2]).length;
+ const wrong=qs.map((q,i)=>({q,i})).filter(x=>answers[x.i]!==x.q[2]);
+ let html=`<h2>Kết quả – ${exams[examIndex].title}</h2><div class="scoreline"><strong>${correct}/20</strong> câu đúng · ${(correct/2).toFixed(1)}/10 điểm</div><p style="color:var(--muted);margin:5px 0 16px">Sai: ${wrong.length} câu · Chưa trả lời: ${answers.filter(a=>a===null).length} câu</p>`;
+ if(wrong.length){html+='<h3 class="review-title">Các câu cần xem lại</h3>'+wrong.map(({q,i})=>`<div class="wrong-card"><div class="qtop"><span>CÂU ${i+1}</span><span class="wrong-text">${answers[i]===null?"Chưa trả lời":"Bạn chọn "+letters[answers[i]]}</span></div><div class="qtext">${escapeHtml(q[0])}</div><div class="answerline wrong-text">Bạn chọn: ${answers[i]===null?"Chưa chọn":letters[answers[i]]+". "+escapeHtml(q[1][answers[i]])}</div><div class="answerline correct-text">Đáp án đúng: <b>${letters[q[2]]}. ${escapeHtml(q[1][q[2]])}</b></div></div>`).join("");}
+ else html+='<div class="empty">Xuất sắc! Bạn đã trả lời đúng tất cả câu hỏi.</div>';
+ $("result").innerHTML=html;$("result").classList.remove("hidden");
+}
+try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+$("themeBtn").addEventListener("click",()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.dataset.theme=dark?"light":"dark";try{localStorage.setItem("theme",d.dataset.theme)}catch(e){}});
+$("examSelect").addEventListener("change",e=>initExam(Number(e.target.value)));
+$("resetBtn").addEventListener("click",()=>{window.__ask=0;$("submitBtn").textContent="Nộp bài & chấm điểm";initExam(examIndex);});
+$("submitBtn").addEventListener("click",submit);
+$("clearBtn").addEventListener("click",()=>{if(!submitted){answers=answers.map(()=>null);render();updateStats();}});
+$("retryWrongBtn").addEventListener("click",()=>{
+ const qs=exams[examIndex].questions;answers=answers.map((a,i)=>a===qs[i][2]?a:null);
+ submitted=false;wrongOnly=true;$("result").classList.add("hidden");$("reviewActions").classList.add("hidden");$("mainActions").classList.remove("hidden");
+ render();updateStats();window.scrollTo({top:0,behavior:"smooth"});
+});
+$("backTopBtn").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+initExam(0);
+
+/* Nền vệ tinh quay quanh quỹ đạo */
+(function(){
+ const cv=document.getElementById("sky"),ctx=cv.getContext("2d");
+ const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ let W,H,cx,cy,sats=[],orbits=[],dpr=1;
+ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+ function setup(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  cx=W*.5;cy=H*.42;const R=Math.max(W,H)*.5;
+  orbits=[{a:.38,b:.16,t:-.35,n:2,sp:.00035},{a:.62,b:.26,t:.28,n:3,sp:-.00026},{a:.9,b:.38,t:-.12,n:3,sp:.0002}].map(o=>({...o,a:o.a*R*1.5,b:o.b*R*1.5}));
+  sats=[];orbits.forEach((o,oi)=>{for(let k=0;k<o.n;k++)sats.push({oi,ph:Math.random()*6.283+k*6.283/o.n,x:0,y:0,trail:[]})});
+ }
+ function pos(o,ph){const x=o.a*Math.cos(ph),y=o.b*Math.sin(ph),c=Math.cos(o.t),s=Math.sin(o.t);return[cx+x*c-y*s,cy+x*s+y*c]}
+ function frame(){
+  const blue=css("--blue")||"#2563eb",green=css("--green")||"#0d9f6e",line=css("--line")||"#dbe4f0";
+  ctx.clearRect(0,0,W,H);
+  ctx.lineWidth=1;ctx.strokeStyle=line;ctx.globalAlpha=.7;
+  orbits.forEach(o=>{ctx.beginPath();for(let i=0;i<=120;i++){const [x,y]=pos(o,i/120*6.283);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()});
+  const g=ctx.createRadialGradient(cx,cy,0,cx,cy,70);g.addColorStop(0,blue);g.addColorStop(1,"transparent");
+  ctx.globalAlpha=.22;ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,70,0,6.283);ctx.fill();
+  ctx.globalAlpha=.9;ctx.fillStyle=blue;ctx.beginPath();ctx.arc(cx,cy,7,0,6.283);ctx.fill();
+  sats.forEach(t=>{if(!still)t.ph+=orbits[t.oi].sp*16;[t.x,t.y]=pos(orbits[t.oi],t.ph);t.trail.push([t.x,t.y]);if(t.trail.length>26)t.trail.shift()});
+  ctx.lineWidth=2;ctx.lineCap="round";
+  sats.forEach(t=>{ctx.strokeStyle=green;for(let i=1;i<t.trail.length;i++){ctx.globalAlpha=i/t.trail.length*.45;ctx.beginPath();ctx.moveTo(...t.trail[i-1]);ctx.lineTo(...t.trail[i]);ctx.stroke()}});
+  ctx.lineWidth=1;ctx.strokeStyle=blue;
+  for(let i=0;i<sats.length;i++)for(let j=i+1;j<sats.length;j++){const d=Math.hypot(sats[i].x-sats[j].x,sats[i].y-sats[j].y);if(d<260){ctx.globalAlpha=(1-d/260)*.5;ctx.beginPath();ctx.moveTo(sats[i].x,sats[i].y);ctx.lineTo(sats[j].x,sats[j].y);ctx.stroke()}}
+  sats.forEach(t=>{ctx.globalAlpha=.25;ctx.fillStyle=green;ctx.beginPath();ctx.arc(t.x,t.y,9,0,6.283);ctx.fill();ctx.globalAlpha=1;ctx.beginPath();ctx.arc(t.x,t.y,3.5,0,6.283);ctx.fill()});
+  ctx.globalAlpha=1;
+  if(!still)requestAnimationFrame(frame);
+ }
+ setup();frame();
+ let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{setup();if(still)frame()},150)});
+ if(still)document.getElementById("themeBtn").addEventListener("click",()=>setTimeout(frame,0));
+})();
+</script>
+</body>
+</html>
